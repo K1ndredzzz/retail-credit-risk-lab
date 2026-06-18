@@ -35,7 +35,7 @@ Environment variables:
 - `AI_BASE_URL`: base URL for an OpenAI-compatible provider.
 - `AI_API_KEY`: server-only provider credential.
 - `AI_MODEL`: model identifier sent to the provider.
-- `PORT`: optional application port, defaulting to `5180`.
+- `PORT`: optional application port, defaulting to `5280`.
 
 The server calls `${AI_BASE_URL}/chat/completions`. URL joining must avoid duplicate slashes and must support providers whose configured base URL already ends in `/v1`.
 

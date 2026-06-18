@@ -163,7 +163,7 @@ Parse `choices[0].message.content`, validate it with Zod, and never include the 
 AI_BASE_URL=https://api.example.com/v1
 AI_API_KEY=replace-with-server-key
 AI_MODEL=replace-with-model-id
-PORT=5180
+PORT=5280
 ```
 
 - [ ] **Step 9: Run server tests and `npm run build`; commit with `git commit -m "feat: add secure AI analysis service"`**
