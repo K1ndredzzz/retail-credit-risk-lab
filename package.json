@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx watch server/index.ts",
     "build": "tsc -b && vite build",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "start": "tsx server/index.ts --production",
     "preview": "npm start",
     "test": "vitest run"

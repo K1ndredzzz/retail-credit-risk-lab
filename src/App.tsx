@@ -1,7 +1,8 @@
-import { BarChart3, FileSearch, FlaskConical, LayoutDashboard, ShieldCheck } from "lucide-react";
+import { BarChart3, FileSearch, FlaskConical, LayoutDashboard } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ApplicationReview } from "./components/ApplicationReview";
 import { Dashboard } from "./components/Dashboard";
+import { RepositoryLink } from "./components/RepositoryLink";
 import { StrategyLab } from "./components/StrategyLab";
 import { DEFAULT_STRATEGY, SYNTHETIC_DATA_NOTICE } from "./domain/constants";
 import { generateApplicants } from "./domain/applicantGenerator";
@@ -52,7 +53,7 @@ function App() {
       <aside className="sidebar">
         <div className="brand">
           <span className="brand__mark">
-            <ShieldCheck size={23} />
+            <img src="/retail-risk-lab-icon.svg" alt="" />
           </span>
           <div>
             <strong>零售信贷风控策略沙盘</strong>
@@ -87,9 +88,12 @@ function App() {
             <h1>{navItems.find((item) => item.key === activeView)?.label}</h1>
             <p>{SYNTHETIC_DATA_NOTICE}</p>
           </div>
-          <div className="topbar__status">
-            <BarChart3 size={18} />
-            <span>基准：平衡策略</span>
+          <div className="topbar__actions">
+            <RepositoryLink />
+            <div className="topbar__status">
+              <BarChart3 size={18} />
+              <span>基准：平衡策略</span>
+            </div>
           </div>
         </header>
 

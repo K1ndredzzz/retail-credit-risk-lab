@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" role="img" aria-labelledby="title">
+  <title id="title">零售信贷风控策略沙盘</title>
+  <rect width="132" height="132" rx="22" fill="#102d47"/>
+  <path d="M66 18 106 34v29c0 25-16 44-40 54-24-10-40-29-40-54V34l40-16Z" fill="#f8fafc"/>
+  <path d="M66 29v74c17-9 28-22 28-42V42L66 29Z" fill="#dceefe"/>
+  <path d="M43 58h17m0 0 16-15M60 58l17 19h15" fill="none" stroke="#1463a5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="58" r="7" fill="#21a36a"/>
+  <circle cx="76" cy="43" r="7" fill="#2e86de"/>
+  <circle cx="77" cy="77" r="7" fill="#f2a93b"/>
+  <circle cx="92" cy="77" r="7" fill="#d95555"/>
+</svg>
