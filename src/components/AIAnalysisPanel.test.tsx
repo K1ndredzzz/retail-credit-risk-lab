@@ -16,7 +16,7 @@ const payload = {
 
 const response: AIAnalysisResponse = {
   analysis: {
-    summary: "风险收益平衡稳定。",
+    summary: "**风险收益**平衡稳定。",
     keyRisks: ["第三方渠道坏账率偏高。"],
     tradeoffs: ["利润提升伴随风险暴露增加。"],
     recommendations: [
@@ -47,7 +47,8 @@ describe("AIAnalysisPanel", () => {
     expect(screen.getByText("尚未生成分析")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "生成 AI 分析" }));
 
-    expect(await screen.findByText("风险收益平衡稳定。")).toBeTruthy();
+    expect(await screen.findByText("风险收益")).toBeTruthy();
+    expect(screen.getByText("风险收益").tagName).toBe("STRONG");
     expect(analyze).toHaveBeenCalledWith(payload);
 
     view.rerender(

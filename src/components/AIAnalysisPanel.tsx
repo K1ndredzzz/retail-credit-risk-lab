@@ -5,6 +5,7 @@ import {
   requestAIAnalysis,
 } from "../ai/client";
 import type { AIAnalysisRequest, AIAnalysisResponse } from "../ai/types";
+import { MarkdownText } from "./MarkdownText";
 
 interface AIAnalysisPanelProps {
   payload: AIAnalysisRequest;
@@ -106,7 +107,7 @@ function AnalysisResult({ response }: { response: AIAnalysisResponse }) {
       <div className="ai-analysis__grid">
         <div className="ai-analysis__section">
           <h3>执行摘要</h3>
-          <p>{analysis.summary}</p>
+          <MarkdownText className="ai-analysis__markdown" children={analysis.summary} />
         </div>
         <div className="ai-analysis__section">
           <h3>关键风险</h3>
@@ -120,9 +121,18 @@ function AnalysisResult({ response }: { response: AIAnalysisResponse }) {
             <div className="ai-analysis__recommendations">
               {analysis.recommendations.map((recommendation) => (
                 <div key={`${recommendation.title}-${recommendation.expectedDirection}`}>
-                  <strong>{recommendation.title}</strong>
-                  <p>{recommendation.rationale}</p>
-                  <span>{recommendation.expectedDirection}</span>
+                  <MarkdownText
+                    className="ai-analysis__recommendation-title"
+                    children={recommendation.title}
+                  />
+                  <MarkdownText
+                    className="ai-analysis__markdown"
+                    children={recommendation.rationale}
+                  />
+                  <MarkdownText
+                    className="ai-analysis__recommendation-direction"
+                    children={recommendation.expectedDirection}
+                  />
                 </div>
               ))}
             </div>
@@ -132,7 +142,10 @@ function AnalysisResult({ response }: { response: AIAnalysisResponse }) {
         </div>
       </div>
       <div className="ai-analysis__footer">
-        <span>{analysis.disclaimer}</span>
+        <MarkdownText
+          className="ai-analysis__disclaimer"
+          children={analysis.disclaimer}
+        />
         <span>
           {response.model} · {new Date(response.generatedAt).toLocaleString("zh-CN")}
         </span>
@@ -146,7 +159,9 @@ function TextList({ items, emptyText }: { items: string[]; emptyText: string }) 
   return (
     <ul>
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <MarkdownText className="ai-analysis__markdown" children={item} />
+        </li>
       ))}
     </ul>
   );

@@ -22,6 +22,7 @@ APP_PORT=5280
 AI_BASE_URL=https://api.example.com/v1
 AI_API_KEY=replace-with-server-key
 AI_MODEL=replace-with-model-id
+AI_TIMEOUT_MS=90000
 ```
 
 `APP_PORT` 可修改宿主机端口；容器内端口固定为 `5280`。更新和停止：
@@ -54,12 +55,15 @@ APP_PORT=5280
 AI_BASE_URL=https://api.example.com/v1
 AI_API_KEY=replace-with-server-key
 AI_MODEL=replace-with-model-id
+AI_TIMEOUT_MS=90000
 PORT=5280
 ```
 
 `AI_BASE_URL` 应指向服务的 API base URL，服务端会调用其 `/chat/completions`。`AI_API_KEY` 只由 Node 服务读取，不会进入浏览器 bundle。
 
-AI 分析仅接收策略参数、组合指标、基准差异、风险等级、原因码和渠道表现等聚合数据，不发送申请人 ID 或逐笔申请记录。AI 输出只用于 synthetic portfolio simulation 的策略解读，不参与规则、评分卡、额度或审批决策。
+`AI_TIMEOUT_MS` 控制服务端等待上游 AI 响应的时间，默认 `90000` 毫秒（90 秒），可配置范围为 1000-300000 毫秒。非法值会回退到默认值。
+
+AI 分析仅接收策略参数、组合指标、基准差异、风险等级、原因码和渠道表现等聚合数据，不发送申请人 ID 或逐笔申请记录。分析结果支持安全的轻量 Markdown，原始 HTML、图片和外部链接不会渲染。AI 输出只用于 synthetic portfolio simulation 的策略解读，不参与规则、评分卡、额度或审批决策。
 
 未配置上述变量时，现有沙盘功能照常运行；策略实验室会显示明确的“AI 服务未配置”状态。
 

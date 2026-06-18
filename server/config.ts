@@ -5,6 +5,10 @@ export interface AIConfig {
   timeoutMs: number;
 }
 
+const DEFAULT_AI_TIMEOUT_MS = 90_000;
+const MIN_AI_TIMEOUT_MS = 1_000;
+const MAX_AI_TIMEOUT_MS = 300_000;
+
 export function readAIConfig(
   environment: NodeJS.ProcessEnv = process.env,
 ): AIConfig | null {
@@ -18,6 +22,21 @@ export function readAIConfig(
     baseUrl,
     apiKey,
     model,
-    timeoutMs: 20_000,
+    timeoutMs: readTimeoutMs(environment.AI_TIMEOUT_MS),
   };
+}
+
+function readTimeoutMs(value: string | undefined): number {
+  if (!value?.trim()) return DEFAULT_AI_TIMEOUT_MS;
+
+  const timeoutMs = Number(value);
+  if (
+    !Number.isInteger(timeoutMs) ||
+    timeoutMs < MIN_AI_TIMEOUT_MS ||
+    timeoutMs > MAX_AI_TIMEOUT_MS
+  ) {
+    return DEFAULT_AI_TIMEOUT_MS;
+  }
+
+  return timeoutMs;
 }
