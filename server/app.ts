@@ -13,6 +13,9 @@ export function createApiApp(options: ApiAppOptions) {
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "100kb" }));
+  app.get("/api/health", (_request, response) => {
+    response.json({ status: "ok", service: "retail-credit-risk-lab" });
+  });
   app.use("/api/ai", createAIRouter(options));
   return app;
 }
