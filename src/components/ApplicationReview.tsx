@@ -1,7 +1,12 @@
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Decision, DecisionedApplicant, SimulationResult } from "../domain/types";
-import { formatCurrency, formatNumber, formatPercent } from "../ui/formatters";
+import {
+  formatCurrencyWan,
+  formatMonthlyIncome,
+  formatNumber,
+  formatPercent,
+} from "../ui/formatters";
 import {
   assetTagLabel,
   channelLabel,
@@ -105,7 +110,7 @@ export function ApplicationReview({
                   onClick={() => onSelectApplicant(applicant.applicantId)}
                 >
                   <td>{applicant.applicantId}</td>
-                  <td>{formatCurrency(applicant.monthlyIncome)}</td>
+                  <td>{formatMonthlyIncome(applicant.monthlyIncome)}</td>
                   <td>{formatPercent(applicant.dti, 0)}</td>
                   <td>{applicant.score}</td>
                   <td>{applicant.riskGrade}</td>
@@ -114,7 +119,7 @@ export function ApplicationReview({
                       {decisionLabel[applicant.decision]}
                     </span>
                   </td>
-                  <td>{formatCurrency(applicant.approvedLimit)}</td>
+                  <td>{formatCurrencyWan(applicant.approvedLimit)}</td>
                   <td>{applicant.reasonCodes[0] ?? "PASS"}</td>
                 </tr>
               ))}
@@ -147,7 +152,7 @@ function ApplicantDetail({ applicant }: { applicant: DecisionedApplicant }) {
         <DetailKpi label="评分" value={String(applicant.score)} />
         <DetailKpi label="风险等级" value={applicant.riskGrade} />
         <DetailKpi label="PD" value={formatPercent(applicant.probabilityOfDefault)} />
-        <DetailKpi label="建议额度" value={formatCurrency(applicant.approvedLimit)} />
+        <DetailKpi label="建议额度" value={formatCurrencyWan(applicant.approvedLimit)} />
       </div>
 
       <section className="detail-section">
@@ -163,11 +168,11 @@ function ApplicantDetail({ applicant }: { applicant: DecisionedApplicant }) {
           </div>
           <div>
             <dt>月收入</dt>
-            <dd>{formatCurrency(applicant.monthlyIncome)}</dd>
+            <dd>{formatMonthlyIncome(applicant.monthlyIncome)}</dd>
           </div>
           <div>
             <dt>申请金额</dt>
-            <dd>{formatCurrency(applicant.requestedAmount)}</dd>
+            <dd>{formatCurrencyWan(applicant.requestedAmount)}</dd>
           </div>
           <div>
             <dt>资产标签</dt>
@@ -175,7 +180,7 @@ function ApplicantDetail({ applicant }: { applicant: DecisionedApplicant }) {
           </div>
           <div>
             <dt>现有月负债</dt>
-            <dd>{formatCurrency(applicant.existingDebt)}</dd>
+            <dd>{formatCurrencyWan(applicant.existingDebt)}</dd>
           </div>
         </dl>
       </section>
@@ -215,15 +220,15 @@ function ApplicantDetail({ applicant }: { applicant: DecisionedApplicant }) {
         <dl className="definition-grid">
           <div>
             <dt>预期收入</dt>
-            <dd>{formatCurrency(applicant.expectedRevenue)}</dd>
+            <dd>{formatCurrencyWan(applicant.expectedRevenue)}</dd>
           </div>
           <div>
             <dt>预期损失</dt>
-            <dd>{formatCurrency(applicant.expectedLoss)}</dd>
+            <dd>{formatCurrencyWan(applicant.expectedLoss)}</dd>
           </div>
           <div>
             <dt>预期利润</dt>
-            <dd>{formatCurrency(applicant.expectedProfit)}</dd>
+            <dd>{formatCurrencyWan(applicant.expectedProfit)}</dd>
           </div>
           <div>
             <dt>征信查询次数</dt>

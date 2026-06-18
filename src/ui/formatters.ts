@@ -4,16 +4,18 @@ export function formatPercent(value: number, digits = 1): string {
   return `${(value * 100).toFixed(digits)}%`;
 }
 
-export function formatCurrency(value: number): string {
-  const absolute = Math.abs(value);
-  const sign = value < 0 ? "-" : "";
-  if (absolute >= 1_000_000) {
-    return `${sign}¥${(absolute / 1_000_000).toFixed(2)}百万`;
-  }
-  if (absolute >= 10_000) {
-    return `${sign}¥${(absolute / 10_000).toFixed(1)}万`;
-  }
-  return `${sign}¥${Math.round(absolute).toLocaleString()}`;
+export function formatCurrencyWan(value: number): string {
+  const amount = Math.abs(value) / 10_000;
+  const digits = amount < 10 ? 2 : 1;
+  const formatted = amount.toLocaleString("zh-CN", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+  return `${value < 0 ? "-" : ""}¥${formatted} 万`;
+}
+
+export function formatMonthlyIncome(value: number): string {
+  return `¥${Math.round(value).toLocaleString("zh-CN")}/月`;
 }
 
 export function formatNumber(value: number): string {

@@ -10,7 +10,7 @@ import type {
   SimulationResult,
   StrategyConfig,
 } from "../domain/types";
-import { formatCurrency, formatPercent } from "../ui/formatters";
+import { formatCurrencyWan, formatPercent } from "../ui/formatters";
 import { useMemo } from "react";
 
 interface StrategyLabProps {
@@ -120,21 +120,21 @@ export function StrategyLab({
         />
         <MetricCard
           label="预期利润"
-          value={formatCurrency(simulation.metrics.expectedProfit)}
+          value={formatCurrencyWan(simulation.metrics.expectedProfit)}
           caption="当前策略 vs 基准策略"
           icon={SlidersHorizontal}
           tone="green"
           delta={comparison.expectedProfit}
-          deltaFormatter={(value) => formatCurrency(value)}
+          deltaFormatter={(value) => formatCurrencyWan(value)}
         />
         <MetricCard
           label="风险暴露"
-          value={formatCurrency(simulation.metrics.exposure)}
+          value={formatCurrencyWan(simulation.metrics.exposure)}
           caption="当前策略 vs 基准策略"
           icon={SlidersHorizontal}
           tone="blue"
           delta={comparison.exposure}
-          deltaFormatter={(value) => formatCurrency(value)}
+          deltaFormatter={(value) => formatCurrencyWan(value)}
         />
       </section>
 

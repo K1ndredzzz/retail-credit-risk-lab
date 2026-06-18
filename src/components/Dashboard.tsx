@@ -11,7 +11,7 @@ import { BarList, DonutPanel, SegmentTable } from "./Charts";
 import { MetricCard } from "./MetricCard";
 import { StrategyControls } from "./StrategyControls";
 import type { MetricsComparison, SimulationResult, StrategyConfig } from "../domain/types";
-import { formatCurrency, formatPercent } from "../ui/formatters";
+import { formatCurrencyWan, formatPercent } from "../ui/formatters";
 
 interface DashboardProps {
   simulation: SimulationResult;
@@ -52,31 +52,31 @@ export function Dashboard({
         />
         <MetricCard
           label="预期损失 Expected Loss"
-          value={formatCurrency(metrics.expectedLoss)}
+          value={formatCurrencyWan(metrics.expectedLoss)}
           caption="建议额度 × PD × LGD"
           icon={Activity}
           tone="amber"
           delta={comparison.expectedLoss}
-          deltaFormatter={(value) => formatCurrency(value)}
+          deltaFormatter={(value) => formatCurrencyWan(value)}
           invertGoodBad
         />
         <MetricCard
           label="预期利润 Expected Profit"
-          value={formatCurrency(metrics.expectedProfit)}
+          value={formatCurrencyWan(metrics.expectedProfit)}
           caption="风险定价收入减预期损失"
           icon={CircleDollarSign}
           tone="green"
           delta={comparison.expectedProfit}
-          deltaFormatter={(value) => formatCurrency(value)}
+          deltaFormatter={(value) => formatCurrencyWan(value)}
         />
         <MetricCard
           label="风险暴露 Exposure"
-          value={formatCurrency(metrics.exposure)}
+          value={formatCurrencyWan(metrics.exposure)}
           caption="当前策略下通过客户额度合计"
           icon={Banknote}
           tone="blue"
           delta={comparison.exposure}
-          deltaFormatter={(value) => formatCurrency(value)}
+          deltaFormatter={(value) => formatCurrencyWan(value)}
         />
         <MetricCard
           label="人工复核率"

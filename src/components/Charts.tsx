@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { DistributionPoint, SegmentPerformance } from "../domain/types";
-import { formatCurrency, formatNumber, formatPercent } from "../ui/formatters";
+import { formatCurrencyWan, formatNumber, formatPercent } from "../ui/formatters";
 import { decisionLabel, segmentLabel } from "../ui/labels";
 
 const gradeColors: Record<string, string> = {
@@ -132,8 +132,8 @@ export function SegmentTable({
                 <td>{formatNumber(row.applicants)}</td>
                 <td>{formatPercent(row.approvalRate)}</td>
                 <td>{formatPercent(row.badRate)}</td>
-                <td>{formatCurrency(row.exposure)}</td>
-                <td>{formatCurrency(row.expectedProfit)}</td>
+                <td>{formatCurrencyWan(row.exposure)}</td>
+                <td>{formatCurrencyWan(row.expectedProfit)}</td>
               </tr>
             ))}
           </tbody>
