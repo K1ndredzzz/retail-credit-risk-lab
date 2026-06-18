@@ -1,5 +1,7 @@
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { buildAnalysisPayload } from "../ai/buildAnalysisPayload";
 import { SensitivityChart } from "./Charts";
+import { AIAnalysisPanel } from "./AIAnalysisPanel";
 import { MetricCard } from "./MetricCard";
 import { StrategyControls } from "./StrategyControls";
 import { STRATEGY_TEMPLATES } from "../domain/constants";
@@ -70,6 +72,11 @@ export function StrategyLab({
       ]),
     [applicants, strategy],
   );
+  const analysisPayload = useMemo(
+    () => buildAnalysisPayload(simulation, comparison),
+    [comparison, simulation],
+  );
+  const strategyFingerprint = useMemo(() => JSON.stringify(strategy), [strategy]);
 
   return (
     <div className="strategy-lab">
@@ -137,6 +144,11 @@ export function StrategyLab({
           deltaFormatter={(value) => formatCurrencyWan(value)}
         />
       </section>
+
+      <AIAnalysisPanel
+        payload={analysisPayload}
+        strategyFingerprint={strategyFingerprint}
+      />
 
       <div className="strategy-lab__grid">
         <section className="panel">
