@@ -10,6 +10,7 @@ const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const isProduction =
   process.argv.includes("--production") || process.env.NODE_ENV === "production";
 const port = Number(process.env.PORT) || 5280;
+const host = process.env.HOST?.trim() || "127.0.0.1";
 const app = createApiApp({ config: readAIConfig() });
 
 if (isProduction) {
@@ -28,11 +29,11 @@ if (isProduction) {
   app.use(vite.middlewares);
 }
 
-app.listen(port, "127.0.0.1", (error?: Error) => {
+app.listen(port, host, (error?: Error) => {
   if (error) {
     console.error(`无法启动服务：${error.message}`);
     process.exitCode = 1;
     return;
   }
-  console.log(`Retail Credit Risk Lab: http://127.0.0.1:${port}`);
+  console.log(`Retail Credit Risk Lab: http://${host}:${port}`);
 });

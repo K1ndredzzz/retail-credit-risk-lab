@@ -2,6 +2,39 @@
 
 零售信贷风控策略沙盘。MVP 使用 synthetic applicants、评分卡、规则引擎、额度建议和组合指标，展示消费贷贷前审批策略在通过率、坏账率、收益、损失和风险暴露之间的权衡。
 
+## Docker Compose 一键部署
+
+```bash
+docker compose up -d
+```
+
+打开 `http://127.0.0.1:5280`。Compose 使用固定镜像 `fuzhouxing/retail-credit-risk-lab:1.0.0`，服务健康状态可通过以下命令查看：
+
+```bash
+docker compose ps
+curl http://127.0.0.1:5280/api/health
+```
+
+默认不启用 AI 分析，但组合沙盘功能可正常使用。启用 AI 时，复制 `.env.example` 为 `.env` 并填写：
+
+```dotenv
+APP_PORT=5280
+AI_BASE_URL=https://api.example.com/v1
+AI_API_KEY=replace-with-server-key
+AI_MODEL=replace-with-model-id
+```
+
+`APP_PORT` 可修改宿主机端口；容器内端口固定为 `5280`。更新和停止：
+
+```bash
+docker compose pull
+docker compose up -d
+
+docker compose down
+```
+
+Docker Hub 同时发布 `1.0.0` 和 `latest`。Compose 固定使用 `1.0.0`，避免浮动标签导致部署结果变化。
+
 ## 本地运行
 
 ```bash
@@ -17,6 +50,7 @@ npm run dev
 复制 `.env.example` 为 `.env`，填写 OpenAI 兼容服务配置：
 
 ```dotenv
+APP_PORT=5280
 AI_BASE_URL=https://api.example.com/v1
 AI_API_KEY=replace-with-server-key
 AI_MODEL=replace-with-model-id
