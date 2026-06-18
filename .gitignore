@@ -1,0 +1,11 @@
+node_modules
+dist
+.superpowers/
+.env
+.env.*
+!.env.example
+*.local
+internal-profile-for-codex-projects.md
+.DS_Store
+coverage
+*.tsbuildinfo
