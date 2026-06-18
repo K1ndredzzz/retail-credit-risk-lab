@@ -8,7 +8,7 @@
 docker compose up -d
 ```
 
-打开 `http://127.0.0.1:5280`。Compose 使用固定镜像 `fuzhouxing/retail-credit-risk-lab:1.0.0`，服务健康状态可通过以下命令查看：
+打开 `http://127.0.0.1:5280`。Compose 使用固定镜像 `fuzhouxing/retail-credit-risk-lab:1.0.1`，服务健康状态可通过以下命令查看：
 
 ```bash
 docker compose ps
@@ -34,7 +34,7 @@ docker compose up -d
 docker compose down
 ```
 
-Docker Hub 同时发布 `1.0.0` 和 `latest`。Compose 固定使用 `1.0.0`，避免浮动标签导致部署结果变化。
+Docker Hub 同时发布 `1.0.1` 和 `latest`。Compose 固定使用 `1.0.1`，避免浮动标签导致部署结果变化。
 
 ## 本地运行
 

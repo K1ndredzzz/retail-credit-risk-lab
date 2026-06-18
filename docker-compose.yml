@@ -1,6 +1,6 @@
 services:
   app:
-    image: fuzhouxing/retail-credit-risk-lab:1.0.0
+    image: fuzhouxing/retail-credit-risk-lab:1.0.1
     restart: unless-stopped
     ports:
       - "${APP_PORT:-5280}:5280"
